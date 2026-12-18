@@ -1,5 +1,7 @@
 # V5C Serial Checker MCP server: V5C logbook, VIN and UK plate checks for AI assistants
 
+[![mcptry](https://mcptry.com/badge/uk.co.v5cserialchecker/logbook-checks)](https://mcptry.com/servers/uk.co.v5cserialchecker/logbook-checks)
+
 A free, remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that lets Claude, Cursor, VS Code and other AI assistants check UK used car paperwork. It runs the same offline checks as the free [V5C Serial Checker](https://v5cserialchecker.co.uk/): a V5C logbook serial against the stolen blank ranges published on GOV.UK, a VIN's ISO 3779 check digit and manufacturer code, and a UK number plate's age and DVLA region.
 
 - **Endpoint:** `https://v5cserialchecker.co.uk/mcp` (Streamable HTTP, stateless)
