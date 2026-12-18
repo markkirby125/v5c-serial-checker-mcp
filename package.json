@@ -1,0 +1,33 @@
+{
+  "name": "v5c-serial-checker-mcp",
+  "version": "1.0.0",
+  "description": "Check a UK V5C logbook serial against stolen ranges, validate a VIN and decode a UK number plate.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Paul Kirby",
+  "homepage": "https://v5cserialchecker.co.uk/mcp-server/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markkirby125/v5c-serial-checker-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "v5c",
+    "vin-decoder",
+    "dvla",
+    "uk",
+    "cloudflare-workers"
+  ],
+  "mcpName": "uk.co.v5cserialchecker/logbook-checks",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

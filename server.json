@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.co.v5cserialchecker/logbook-checks",
+  "title": "V5C Serial Checker UK",
+  "description": "Check a UK V5C logbook serial against stolen ranges, validate a VIN and decode a UK number plate.",
+  "version": "1.0.0",
+  "websiteUrl": "https://v5cserialchecker.co.uk/mcp-server/",
+  "repository": {
+    "url": "https://github.com/markkirby125/v5c-serial-checker-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://v5cserialchecker.co.uk/mcp"
+    }
+  ]
+}
