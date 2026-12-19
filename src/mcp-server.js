@@ -62,16 +62,26 @@ function publicTool(t) {
 }
 
 async function handleMessage(msg, server) {
-  if (!msg || typeof msg !== "object" || Array.isArray(msg) || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
-    // A response or malformed message from the client: nothing to answer unless it has an id.
-    if (msg && typeof msg === "object" && "id" in msg && !("result" in msg) && !("error" in msg)) {
-      return rpcError(msg.id, -32600, "Invalid Request");
-    }
+  if (!msg || typeof msg !== "object" || Array.isArray(msg)) {
+    return rpcError(null, -32600, "Invalid Request");
+  }
+  // A JSON-RPC response from the client (has result or error, no method): accept with no reply.
+  if (!("method" in msg) && ("result" in msg || "error" in msg)) {
     return null;
   }
+  if (msg.jsonrpc !== "2.0" || typeof msg.method !== "string" || !msg.method) {
+    const id = ("id" in msg && (typeof msg.id === "string" || typeof msg.id === "number" || msg.id === null)) ? msg.id : null;
+    return rpcError(id, -32600, "Invalid Request");
+  }
   const isNotification = !("id" in msg);
+  // JSON-RPC 2.0: server must not reply to notifications (messages without an id).
+  if (isNotification) return null;
+
   const id = msg.id;
-  const params = msg.params && typeof msg.params === "object" ? msg.params : {};
+  if (id !== null && typeof id !== "string" && typeof id !== "number") {
+    return rpcError(null, -32600, "Invalid Request");
+  }
+  const params = msg.params && typeof msg.params === "object" && !Array.isArray(msg.params) ? msg.params : {};
 
   switch (msg.method) {
     case "initialize": {
@@ -88,7 +98,7 @@ async function handleMessage(msg, server) {
       };
     }
     case "ping":
-      return isNotification ? null : { jsonrpc: "2.0", id: id, result: {} };
+      return { jsonrpc: "2.0", id: id, result: {} };
     case "tools/list":
       return { jsonrpc: "2.0", id: id, result: { tools: server.tools.map(publicTool) } };
     case "tools/call": {
@@ -113,7 +123,6 @@ async function handleMessage(msg, server) {
       }
     }
     default:
-      if (isNotification) return null; // notifications/initialized, notifications/cancelled and the like
       if (msg.method === "resources/list") return { jsonrpc: "2.0", id: id, result: { resources: [] } };
       if (msg.method === "prompts/list") return { jsonrpc: "2.0", id: id, result: { prompts: [] } };
       return rpcError(id, -32601, "Method not found: " + msg.method.slice(0, 80));

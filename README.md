@@ -2,7 +2,7 @@
 
 [![mcptry](https://mcptry.com/badge/uk.co.v5cserialchecker/logbook-checks)](https://mcptry.com/servers/uk.co.v5cserialchecker/logbook-checks)
 
-A free, remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that lets Claude, Cursor, VS Code and other AI assistants check UK used car paperwork. It runs the same offline checks as the free [V5C Serial Checker](https://v5cserialchecker.co.uk/): a V5C logbook serial against the stolen blank ranges published on GOV.UK, a VIN's ISO 3779 check digit and manufacturer code, and a UK number plate's age and DVLA region.
+A free, remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that lets Claude, Cursor, VS Code and other AI assistants check UK used car paperwork. It runs the same offline checks as the free [V5C Serial Checker](https://v5cserialchecker.co.uk/): a V5C logbook serial against the stolen blank ranges published on GOV.UK, a VIN's ISO 3779 format, US 49 CFR Part 565 check digit and manufacturer code, and a UK number plate's format, age and DVLA region.
 
 - **Endpoint:** `https://v5cserialchecker.co.uk/mcp` (Streamable HTTP, stateless)
 - **Cost:** free, no API key, no sign-up (fair-use rate limit)
@@ -54,8 +54,8 @@ Any other MCP client that supports the Streamable HTTP transport can use the sam
 | Tool | What it does | Inputs |
 | --- | --- | --- |
 | `check_v5c_serial` | Checks a V5C serial (two letters and seven digits, printed at the top of the logbook) against the stolen blank ranges BG8229501 to BG9999030 and BI2305501 to BI2800000. | `serial` |
-| `decode_vin` | Validates a 17-character VIN: length, the letters I, O and Q, the ISO 3779 check digit, the manufacturer (WMI) and the maker's region. | `vin` |
-| `decode_uk_plate` | Decodes a current-style UK plate (for example AB18 CDE): DVLA region and six-month registration window, and flags a plate that looks newer or older than the advertised year. | `plate`, `claimedYear` (optional) |
+| `decode_vin` | Validates a 17-character VIN: length and the letters I, O and Q (ISO 3779), the position-9 check digit (US 49 CFR Part 565), the manufacturer from 71 common WMI codes and the maker's ISO 3780 region. | `vin` |
+| `decode_uk_plate` | Decodes current-style GB plates (for example AB18 CDE: DVLA region, six-month registration window, BS AU 145d/145e standard, future-plate alert, and comparison against `claimedYear`) as well as prefix (1983 to 2001), suffix (1963 to 1983), Q, Northern Ireland and dateless/private formats. | `plate`, `claimedYear` (optional) |
 
 All tools are read-only and idempotent, make no network calls and return both text and `structuredContent`.
 
