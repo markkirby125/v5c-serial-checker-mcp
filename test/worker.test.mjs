@@ -120,7 +120,8 @@ test("decode_vin maps ISO 3780 regions accurately and covers all 71 WMIs", async
     ["WBY1Z22020V000001", "Europe", "BMW i"],
     ["6T1BF3EK0AU000001", "Oceania", "WMI 6T1"],
     ["7A8GF0B0700000001", "Oceania", "WMI 7A8"],
-    ["9BWAB05U0AP000001", "South America", "WMI 9BW"]
+    ["9BWAB05U0AP000001", "South America", "WMI 9BW"],
+    ["0A100000400000001", "Not listed", "WMI 0A1"]
   ];
   for (const [vin, expectedRegion, expectedMake] of cases) {
     const res = (await callTool("decode_vin", { vin })).structuredContent;

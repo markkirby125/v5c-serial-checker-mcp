@@ -14,7 +14,7 @@ function vinRegion(vin) {
   // ISO 3780 orders 2nd char A-Z, 1-9, 0 so 7F-70 covers 7F-7Z and 70-79 (US).
   if (/^(?:[1-5]|7[F-Z0-9])/.test(v)) return "North America";
   if (/[89]/.test(c)) return "South America";
-  return "Unknown";
+  return "Not listed";
 }
 
 function need(v, label) {
